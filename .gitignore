@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js build files
+.next/
+out/
+
+# Deployment configuration
+.vercel/
+
+# Backup and temporary files
+*.bak
+*.log
+*.tsbuildinfo
+
+# Project archives
+/project.zip
+/vegamitra-technologies-fixed.zip*
+
+# Local animation source
+/vegamitra animation.mp4
+
+# Local development assets
+/backup/
+/Screenshot.png
+/VisualStudioSetup.exe
+/gemini_generated_video_*.mp4
+
+# Installers and archives
+*.exe
+*.zip
+*.zip-
