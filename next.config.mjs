@@ -1,4 +1,3 @@
-
 const isProduction = process.env.NODE_ENV === 'production'
 
 const contentSecurityPolicy = [
@@ -14,6 +13,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
 ].join('; ')
 
 const securityHeaders = [
@@ -54,7 +54,7 @@ const securityHeaders = [
           value: 'max-age=31536000',
         },
         {
-          key: 'Content-Security-Policy-Report-Only',
+          key: 'Content-Security-Policy',
           value: contentSecurityPolicy,
         },
       ]
