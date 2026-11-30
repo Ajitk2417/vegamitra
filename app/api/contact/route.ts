@@ -293,6 +293,93 @@ export async function POST(request: Request) {
       return response('Invalid input.', 400)
     }
 
+    // Cloudflare Turnstile verification
+    const turnstileToken = clean(body.turnstileToken)
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
+
+    if (!turnstileSecret) {
+      console.error('Turnstile configuration missing')
+
+      return response(
+        'Security verification temporarily unavailable.',
+        503
+      )
+    }
+
+    if (!turnstileToken || turnstileToken.length > 2048) {
+      return response(
+        'Please complete the security verification.',
+        400
+      )
+    }
+
+    const testSecret =
+      '1x0000000000000000000000000000000AA'
+
+    const isTestKey = turnstileSecret === testSecret
+
+    if (isTestKey && process.env.VERCEL_ENV) {
+      return response(
+        'Security verification configuration invalid.',
+        503
+      )
+    }
+
+    try {
+      const verification = await fetch(
+        'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            secret: turnstileSecret,
+            response: turnstileToken,
+          }),
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        }
+      )
+
+      if (!verification.ok) {
+        return response(
+          'Security verification temporarily unavailable.',
+          503
+        )
+      }
+
+      const result = await verification.json()
+
+      if (result.success !== true) {
+        return response(
+          'Security verification failed. Please try again.',
+          403
+        )
+      }
+
+      if (
+        !isTestKey &&
+        (
+          result.action !== 'contact' ||
+          !['vegamitra.com', 'www.vegamitra.com']
+            .includes(result.hostname)
+        )
+      ) {
+        return response(
+          'Security verification failed.',
+          403
+        )
+      }
+    } catch {
+      console.error('Turnstile verification unavailable')
+
+      return response(
+        'Security verification temporarily unavailable.',
+        503
+      )
+    }
+
     const apiKey = process.env.RESEND_API_KEY
     const from = process.env.CONTACT_FROM_EMAIL
     const to = process.env.CONTACT_TO_EMAIL

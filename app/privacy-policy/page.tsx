@@ -37,9 +37,14 @@ const sections = [
       'You can accept or reject optional analytics through our privacy consent banner. Your preference is stored locally in your browser. You can change or withdraw your consent at any time using Privacy Settings in the website footer. Withdrawal disables future website analytics tracking and removes accessible Google Analytics cookies. Withdrawal does not automatically delete information previously collected. Clearing browser storage may reset your saved preference.',
   },
   {
+    title: 'Security and Bot Protection',
+    content:
+      'We use Cloudflare Turnstile to protect our contact form against automated submissions, spam, malicious activity and abuse. This security service may process technical information, including IP addresses, browser and device characteristics, network information and security-related interaction signals. Verification tokens are processed to determine whether a contact form submission is valid. Turnstile operates independently of optional analytics preferences and is required to submit an enquiry through our contact form. You may alternatively contact us by email. Cloudflare processes information according to its applicable privacy policies, available at https://www.cloudflare.com/privacypolicy/.',
+  },
+  {
     title: 'Third-Party Services',
     content:
-      'Our website uses Vercel for hosting, Cloudflare for domain and email routing services, Resend for contact form email notifications, and Google Analytics 4 for optional website analytics. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies. We do not intentionally send contact form names, email addresses, telephone numbers or enquiry messages to Google Analytics.',
+      'Our website uses Vercel for hosting, Cloudflare for domain services, email routing and Turnstile security verification, Resend for contact form email notifications, and Google Analytics 4 for optional website analytics. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies. We do not intentionally send contact form names, email addresses, telephone numbers or enquiry messages to Google Analytics.',
   },
   {
     title: 'Information Sharing',

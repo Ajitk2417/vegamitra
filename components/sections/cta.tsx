@@ -2,6 +2,7 @@
 'use client'
 
 import { trackEvent } from '@/lib/analytics'
+import Turnstile from '@/components/turnstile'
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import {
@@ -111,6 +112,8 @@ function CtaLines() {
 export function Cta() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [privacyConsent, setPrivacyConsent] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   const [status, setStatus] = useState<
     'idle' | 'loading' | 'success' | 'error'
@@ -141,6 +144,12 @@ export function Cta() {
       return
     }
 
+    if (!turnstileToken) {
+      setStatus('error')
+      setFeedback('Please complete the security verification.')
+      return
+    }
+
     setStatus('loading')
     setFeedback('')
 
@@ -153,6 +162,7 @@ export function Cta() {
         body: JSON.stringify({
           ...form,
           privacyConsent,
+          turnstileToken,
         }),
       })
 
@@ -188,6 +198,9 @@ export function Cta() {
           : 'Something went wrong. Please try again.',
       )
 
+    } finally {
+      setTurnstileToken('')
+      setTurnstileReset((value) => value + 1)
     }
   }
 
@@ -592,11 +605,16 @@ export function Cta() {
 
                 </div>
 
+                <Turnstile
+                  key={turnstileReset}
+                  onVerify={setTurnstileToken}
+                />
+
                 {/* Submit button */}
 
                 <button
                   type="submit"
-                  disabled={status === 'loading'}
+                  disabled={status === 'loading' || !turnstileToken}
                   className="group flex w-full items-center justify-center gap-4 rounded-xl bg-signal px-6 py-4 text-sm font-semibold text-ink transition-all duration-300 hover:shadow-[0_0_30px_rgba(56,217,245,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
 
