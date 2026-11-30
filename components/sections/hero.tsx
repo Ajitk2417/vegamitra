@@ -1,6 +1,7 @@
 
 'use client'
 
+import { trackEvent } from '@/lib/analytics'
 import {
   motion,
   useScroll,
@@ -329,7 +330,29 @@ export function Hero() {
 
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <div
+              className="flex flex-wrap items-center gap-2 md:gap-3"
+              onClick={(event) => {
+                if (!(event.target instanceof Element)) return
+
+                const link = event.target.closest('a')
+                const href = link?.getAttribute('href')
+
+                if (href === '#contact') {
+                  trackEvent('cta_click', {
+                    button_name: 'Start a Project',
+                    section: 'hero',
+                  })
+                }
+
+                if (href === '#services') {
+                  trackEvent('cta_click', {
+                    button_name: 'Explore Services',
+                    section: 'hero',
+                  })
+                }
+              }}
+            >
 
               <PillButton href="#contact" arrow="right">
                 Start a Project

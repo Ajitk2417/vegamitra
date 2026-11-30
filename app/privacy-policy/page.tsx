@@ -29,12 +29,17 @@ const sections = [
   {
     title: 'Cookies and Analytics',
     content:
-      'The website may use browser storage and analytics technologies to support functionality, understand website usage and improve performance. Where required by applicable law, appropriate notice and consent mechanisms will be provided.',
+      'We use essential browser storage to support website functionality and remember your privacy preferences. Optional analytics are provided through Google Analytics 4 (GA4). Analytics tracking is enabled only after you select Accept Analytics. Google Analytics may process page views, device information, approximate location, traffic sources and website interactions. Analytics cookies may include _ga and _ga_* identifiers. You can reject optional analytics without losing access to our website or services. Advertising personalization and Google Signals are disabled in our website analytics configuration.',
+  },
+  {
+    title: 'Managing Your Analytics Preferences',
+    content:
+      'You can accept or reject optional analytics through our privacy consent banner. Your preference is stored locally in your browser. You can change or withdraw your consent at any time using Privacy Settings in the website footer. Withdrawal disables future website analytics tracking and removes accessible Google Analytics cookies. Withdrawal does not automatically delete information previously collected. Clearing browser storage may reset your saved preference.',
   },
   {
     title: 'Third-Party Services',
     content:
-      'Our website may use third-party hosting, analytics and communication services. Resend is used to process contact form email notifications. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies.',
+      'Our website uses Vercel for hosting, Cloudflare for domain and email routing services, Resend for contact form email notifications, and Google Analytics 4 for optional website analytics. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies. We do not intentionally send contact form names, email addresses, telephone numbers or enquiry messages to Google Analytics.',
   },
   {
     title: 'Information Sharing',
@@ -74,7 +79,7 @@ const sections = [
   {
     title: 'Contact and Grievances',
     content:
-      'For privacy-related questions, requests or concerns, please contact Vegamitra Technologies through the website contact form. Additional grievance contact details will be provided before the official website launch.',
+      'For privacy-related questions, requests or concerns, please contact Vegamitra Technologies at hello@vegamitra.com or through the website contact form. Our business is based in Kochi, Kerala, India. Additional designated grievance contact details will be published when finalized.',
   },
 ]
 

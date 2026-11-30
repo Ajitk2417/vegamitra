@@ -1,5 +1,5 @@
 
-import { Analytics } from '@vercel/analytics/next'
+import AnalyticsConsent from '@/components/analytics-consent'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import { SmoothScroll } from '@/components/smooth-scroll'
@@ -163,9 +163,7 @@ export default function RootLayout({
 
         <Cursor />
 
-        {process.env.VERCEL_ENV === 'production' && (
-          <Analytics />
-        )}
+        <AnalyticsConsent />
       </body>
     </html>
   )

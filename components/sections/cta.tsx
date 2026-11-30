@@ -1,6 +1,7 @@
 
 'use client'
 
+import { trackEvent } from '@/lib/analytics'
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import {
@@ -164,6 +165,11 @@ export function Cta() {
       }
 
       setStatus('success')
+
+      trackEvent('generate_lead', {
+        method: 'contact_form',
+        section: 'contact',
+      })
 
       setFeedback(
         'Thank you for contacting Vegamitra. Your enquiry has been received.',
@@ -729,6 +735,7 @@ export function Cta() {
               {WHATSAPP ? (
 
                 <a
+                  onClick={() => trackEvent('whatsapp_click', { section: 'contact' })}
                   href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
                     'Hello Vegamitra, I would like to discuss a technology requirement.',
                   )}`}

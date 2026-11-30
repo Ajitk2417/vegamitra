@@ -18,6 +18,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { trackEvent } from '@/lib/analytics'
 import { EASE } from '@/components/motion-primitives'
 import { SectionHeader } from '@/components/site-ui'
 
@@ -245,9 +246,16 @@ export function Services() {
                     type="button"
                     aria-expanded={isActive}
                     aria-controls={detailsId}
-                    onClick={() =>
+                    onClick={() => {
+                      if (!isActive) {
+                        trackEvent('service_select', {
+                          service_name: s.name,
+                          section: 'services',
+                        })
+                      }
+
                       setActive(isActive ? null : i)
-                    }
+                    }}
                     className="mt-6 flex w-full items-center justify-between border-t border-white/10 pt-4 text-left text-xs font-medium text-signal"
                   >
                     {isActive

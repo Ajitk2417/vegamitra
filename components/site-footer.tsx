@@ -1,6 +1,7 @@
 
 'use client'
 
+import { trackEvent } from '@/lib/analytics'
 import Link from 'next/link'
 import {
   ArrowUpRight,
@@ -428,6 +429,7 @@ export function SiteFooter() {
               {WHATSAPP && (
 
                 <a
+                  onClick={() => trackEvent('whatsapp_click', { section: 'footer' })}
                   href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
                     'Hello Vegamitra, I would like to discuss a technology requirement.'
                   )}`}
@@ -533,6 +535,19 @@ export function SiteFooter() {
             <Link href="/privacy-policy" className="text-xs text-paper/60 transition-colors hover:text-signal">Privacy Policy</Link>
 
             <Link href="/terms-and-conditions" className="text-xs text-paper/60 transition-colors hover:text-signal">Terms & Conditions</Link>
+
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new Event('vegamitra-privacy-settings')
+                )
+              }
+              className="text-xs text-paper/60 transition-colors hover:text-signal"
+            >
+              Privacy Settings
+            </button>
+
 
           </div>
 

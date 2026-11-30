@@ -15,6 +15,7 @@ import { useState } from 'react'
 import { EASE } from '@/components/motion-primitives'
 import { SectionHeader } from '@/components/site-ui'
 import { cn } from '@/lib/utils'
+import { trackEvent } from '@/lib/analytics'
 
 const FILTERS = [
   'All projects',
@@ -238,7 +239,17 @@ function ProjectCard({
             type="button"
             aria-expanded={expanded}
             aria-controls={detailsId}
-            onClick={() => setExpanded(!expanded)}
+            onClick={() => {
+              if (!expanded) {
+                trackEvent('project_view', {
+                  project_name: project.title,
+                  project_category: project.category,
+                  section: 'projects',
+                })
+              }
+
+              setExpanded(!expanded)
+            }}
             className="flex w-full items-center justify-between border-t border-white/10 pt-5 text-left text-sm font-medium text-signal"
           >
 
