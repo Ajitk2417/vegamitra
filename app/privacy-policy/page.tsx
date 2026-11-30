@@ -42,9 +42,14 @@ const sections = [
       'We use Cloudflare Turnstile to protect our contact form against automated submissions, spam, malicious activity and abuse. This security service may process technical information, including IP addresses, browser and device characteristics, network information and security-related interaction signals. Verification tokens are processed to determine whether a contact form submission is valid. Turnstile operates independently of optional analytics preferences and is required to submit an enquiry through our contact form. You may alternatively contact us by email. Cloudflare processes information according to its applicable privacy policies, available at https://www.cloudflare.com/privacypolicy/.',
   },
   {
+    title: 'Request Rate Limiting and Abuse Prevention',
+    content:
+      'We use Upstash Redis to enforce request limits and protect our contact form against excessive requests, automated abuse and service disruption. Our rate limiting system uses hashed IP-based identifiers, request counters and temporary expiry records. These identifiers are used for security purposes and are not treated as fully anonymous information. The rate limiting database is not used to store contact form names, email addresses, telephone numbers or enquiry messages. Security records are configured to expire automatically. This protection operates independently of optional analytics preferences. Upstash processes information according to its applicable privacy policy, available at https://upstash.com/privacy.',
+  },
+  {
     title: 'Third-Party Services',
     content:
-      'Our website uses Vercel for hosting, Cloudflare for domain services, email routing and Turnstile security verification, Resend for contact form email notifications, and Google Analytics 4 for optional website analytics. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies. We do not intentionally send contact form names, email addresses, telephone numbers or enquiry messages to Google Analytics.',
+      'Our website uses Vercel for hosting, Cloudflare for domain services, email routing and Turnstile security verification, Resend for contact form email notifications, Upstash Redis for distributed rate limiting and abuse prevention, and Google Analytics 4 for optional website analytics. WhatsApp links allow visitors to communicate through an external messaging platform. These providers may process information according to their respective privacy policies. We do not intentionally send contact form names, email addresses, telephone numbers or enquiry messages to Google Analytics.',
   },
   {
     title: 'Information Sharing',

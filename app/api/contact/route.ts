@@ -1,17 +1,14 @@
 
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import {
+  getClientIP,
+  checkRateLimit,
+} from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
 
 const MAX_BODY_SIZE = 16 * 1024
-const RATE_LIMIT = 5
-const RATE_WINDOW = 15 * 60 * 1000
-
-const requests = new Map<
-  string,
-  { count: number; expires: number }
->()
 
 function response(
   error: string,
@@ -28,48 +25,6 @@ function response(
       },
     }
   )
-}
-
-function getClientIP(request: Request) {
-  return (
-    request.headers.get('x-forwarded-for')
-      ?.split(',')[0]
-      ?.trim() ||
-    request.headers.get('x-real-ip') ||
-    'unknown'
-  )
-}
-
-function checkRateLimit(ip: string) {
-  const now = Date.now()
-
-  for (const [key, value] of requests) {
-    if (value.expires <= now) {
-      requests.delete(key)
-    }
-  }
-
-  const current = requests.get(ip)
-
-  if (!current) {
-    if (requests.size >= 10000) {
-      return false
-    }
-
-    requests.set(ip, {
-      count: 1,
-      expires: now + RATE_WINDOW,
-    })
-
-    return true
-  }
-
-  if (current.count >= RATE_LIMIT) {
-    return false
-  }
-
-  current.count += 1
-  return true
 }
 
 function clean(value: unknown): string {
@@ -138,11 +93,30 @@ export async function POST(request: Request) {
 
     const ip = getClientIP(request)
 
-    if (!checkRateLimit(ip)) {
+    try {
+      const rateLimit = await checkRateLimit(ip)
+
+      if (!rateLimit.success) {
+        return response(
+          'Too many requests. Please try again later.',
+          429,
+          {
+            'Retry-After': String(rateLimit.retryAfter),
+            'X-RateLimit-Limit': String(rateLimit.limit),
+            'X-RateLimit-Remaining': '0',
+            'X-RateLimit-Reset': String(
+              Math.ceil(rateLimit.reset / 1000)
+            ),
+          }
+        )
+      }
+    } catch {
+      console.error('Distributed rate limiter unavailable')
+
       return response(
-        'Too many requests. Please try again later.',
-        429,
-        { 'Retry-After': '900' }
+        'Contact service temporarily unavailable.',
+        503,
+        { 'Retry-After': '60' }
       )
     }
 
