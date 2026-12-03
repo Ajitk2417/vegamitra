@@ -1,6 +1,7 @@
 
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { createZohoLead } from '@/lib/zoho-crm'
 import {
   getClientIP,
   checkRateLimit,
@@ -408,6 +409,29 @@ Submitted through Vegamitra Technologies website.
       return response(
         'Unable to deliver enquiry. Please try again.',
         502
+      )
+    }
+
+    // Zoho CRM integration
+    // Email remains the primary enquiry delivery channel.
+    try {
+      await createZohoLead({
+        name,
+        company,
+        email,
+        phone,
+        service,
+        budget,
+        message,
+      })
+
+      console.info('Zoho CRM lead created successfully')
+    } catch (error) {
+      console.error(
+        'Zoho CRM integration failed:',
+        error instanceof Error
+          ? error.message
+          : 'Unknown error'
       )
     }
 
